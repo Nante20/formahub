@@ -1,0 +1,129 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration{% endblock %}
+
+{% block body %}
+<div class="mb-4">
+    <h1 class="h3">Tableau de bord administrateur</h1>
+    <p class="text-muted">Bienvenue dans l’espace d’administration de FormaHub.</p>
+</div>
+
+{# 📊 STATISTIQUES #}
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Articles</h5>
+                <p class="display-6">{{ totalArticles }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Publiés</h5>
+                <p class="display-6 text-success">{{ publishedArticles }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">En attente</h5>
+                <p class="display-6 text-warning">{{ submittedArticles }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Commentaires</h5>
+                <p class="display-6">{{ totalComments }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ⚡ ACTIONS RAPIDES #}
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center">
+            <div class="card-body">
+                <h5 class="card-title">Gérer les articles</h5>
+                <p class="card-text">Accéder à la liste complète des articles.</p>
+                <a href="{{ path('app_article_index') }}" class="btn btn-primary">
+                    Voir les articles
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center">
+            <div class="card-body">
+                <h5 class="card-title">Voir le site</h5>
+                <p class="card-text">Accéder à la page publique des articles.</p>
+                <a href="{{ path('app_public_article') }}" class="btn btn-outline-primary">
+                    Voir le site
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center">
+            <div class="card-body">
+                <h5 class="card-title">Accueil</h5>
+                <p class="card-text">Retour à la page d’accueil.</p>
+                <a href="{{ path('app_home') }}" class="btn btn-outline-secondary">
+                    Accueil
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{# 📝 ARTICLES EN ATTENTE #}
+<div class="mt-5">
+    <h2 class="h5 mb-3">Articles en attente de validation</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Titre</th>
+                            <th>Auteur</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for article in pendingArticles %}
+                        <tr>
+                            <td>{{ article.title }}</td>
+                            <td>{{ article.author.displayName }}</td>
+                            <td>{{ article.createdAt|date('d/m/Y H:i') }}</td>
+                            <td>
+                                <a href="{{ path('app_article_show', {'id': article.id}) }}" class="btn btn-sm btn-outline-primary">
+                                    Voir
+                                </a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center p-4">
+                                Aucun article en attente
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau commentaire{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Ajouter un commentaire</h1>
+    <a href="javascript:history.back()" class="btn btn-outline-secondary">
+        Retour
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        {{ include('comment/_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

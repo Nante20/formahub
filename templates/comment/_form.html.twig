@@ -1,0 +1,12 @@
+{{ form_start(form) }}
+
+    <div class="mb-3">
+        {{ form_label(form.content, 'Commentaire') }}
+        {{ form_widget(form.content, {'attr': {'class': 'form-control', 'rows': 4}}) }}
+    </div>
+
+    <button class="btn btn-primary">
+        {{ button_label|default('Envoyer') }}
+    </button>
+
+{{ form_end(form) }}

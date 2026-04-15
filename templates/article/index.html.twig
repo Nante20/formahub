@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Article index{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Liste des articles</h1>
+    <a href="{{ path('app_article_new') }}" class="btn btn-primary">+ Nouvel article</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Id</th>
+                        <th>Title</th>
+                        <th>Content</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>CreatedAt</th>
+                        <th>Author</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for article in articles %}
+                    <tr>
+                        <td>{{ article.id }}</td>
+                        <td>{{ article.title }}</td>
+                        <td>{{ article.content|slice(0, 50) ~ '...' }}</td>
+                        <td>{{ article.category.name }}</td>
+
+                        <td>
+                            {% if article.status == 'DRAFT' %}
+                                <span class="badge bg-secondary">DRAFT</span>
+                            {% elseif article.status == 'SUBMITTED' %}
+                                <span class="badge bg-warning text-dark">SUBMITTED</span>
+                            {% elseif article.status == 'PUBLISHED' %}
+                                <span class="badge bg-success">PUBLISHED</span>
+                            {% elseif article.status == 'REJECTED' %}
+                                <span class="badge bg-danger">REJECTED</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ article.createdAt ? article.createdAt|date('d/m/Y H:i') : '' }}</td>
+                        <td>{{ article.author.displayName }}</td>
+
+                        <td>
+                            <a href="{{ path('app_article_show', {'id': article.id}) }}" class="btn btn-sm btn-outline-primary">
+                                Voir
+                            </a>
+
+                            {% if app.user and (article.author == app.user or is_granted('ROLE_ADMIN')) %}
+                                <a href="{{ path('app_article_edit', {'id': article.id}) }}" class="btn btn-sm btn-outline-secondary">
+                                    Modifier
+                                </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center p-4">Aucun article trouvé</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
