@@ -71,6 +71,8 @@ final class ArticleController extends AbstractController
             $entityManager->persist($article);
             $entityManager->flush();
 
+            $this->addFlash('success', 'Article créé avec succès.');
+
             return $this->redirectToRoute('app_article_index');
         }
 
@@ -105,7 +107,6 @@ final class ArticleController extends AbstractController
             $imageFile = $form->get('imageFile')->getData();
 
             if ($imageFile) {
-                // Supprimer l’ancienne image si elle existe
                 if ($article->getImageName()) {
                     $oldImagePath = $this->getParameter('kernel.project_dir') . '/public/uploads/' . $article->getImageName();
 
@@ -132,6 +133,8 @@ final class ArticleController extends AbstractController
 
             $entityManager->flush();
 
+            $this->addFlash('success', 'Article modifié avec succès.');
+
             return $this->redirectToRoute('app_article_index');
         }
 
@@ -151,7 +154,6 @@ final class ArticleController extends AbstractController
         }
 
         if ($this->isCsrfTokenValid('delete' . $article->getId(), $request->getPayload()->getString('_token'))) {
-            // Supprimer l’image si elle existe
             if ($article->getImageName()) {
                 $imagePath = $this->getParameter('kernel.project_dir') . '/public/uploads/' . $article->getImageName();
 
@@ -162,6 +164,8 @@ final class ArticleController extends AbstractController
 
             $entityManager->remove($article);
             $entityManager->flush();
+
+            $this->addFlash('success', 'Article supprimé avec succès.');
         }
 
         return $this->redirectToRoute('app_article_index');
@@ -179,6 +183,8 @@ final class ArticleController extends AbstractController
         $article->setStatus('SUBMITTED');
         $entityManager->flush();
 
+        $this->addFlash('success', 'Article soumis pour validation.');
+
         return $this->redirectToRoute('app_article_index');
     }
 
@@ -190,6 +196,8 @@ final class ArticleController extends AbstractController
         $article->setStatus('PUBLISHED');
         $entityManager->flush();
 
+        $this->addFlash('success', 'Article publié avec succès.');
+
         return $this->redirectToRoute('app_article_index');
     }
 
@@ -200,6 +208,8 @@ final class ArticleController extends AbstractController
 
         $article->setStatus('REJECTED');
         $entityManager->flush();
+
+        $this->addFlash('success', 'Article refusé.');
 
         return $this->redirectToRoute('app_article_index');
     }

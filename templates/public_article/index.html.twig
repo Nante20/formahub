@@ -8,9 +8,34 @@
     <p class="text-muted">Découvrez les derniers articles validés.</p>
 </div>
 
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="get" action="{{ path('app_public_article') }}" class="row g-2 align-items-center">
+            <div class="col-md-10">
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ search|default('') }}"
+                    class="form-control"
+                    placeholder="Rechercher un article par titre ou contenu">
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary">Rechercher</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if search %}
+    <div class="alert alert-secondary d-flex justify-content-between align-items-center">
+        <span>Résultats pour : <strong>{{ search }}</strong></span>
+        <a href="{{ path('app_public_article') }}" class="btn btn-sm btn-outline-secondary">Effacer la recherche</a>
+    </div>
+{% endif %}
+
 <div class="row g-4">
     {% for article in articles %}
-        <div class="col-md-6 col-lg-4">
+       <div class="col-md-6">
             <div class="card shadow-sm h-100">
 
                 {% if article.imageName %}
@@ -56,4 +81,32 @@
         </div>
     {% endfor %}
 </div>
+
+{% if totalPages > 1 %}
+    <nav class="mt-5" aria-label="Pagination des articles">
+        <ul class="pagination justify-content-center">
+
+            <li class="page-item {% if currentPage == 1 %}disabled{% endif %}">
+                <a class="page-link" href="{{ path('app_public_article', {'page': currentPage - 1}) }}">
+                    Précédent
+                </a>
+            </li>
+
+            {% for page in 1..totalPages %}
+                <li class="page-item {% if page == currentPage %}active{% endif %}">
+                    <a class="page-link" href="{{ path('app_public_article', {'page': page}) }}">
+                        {{ page }}
+                    </a>
+                </li>
+            {% endfor %}
+
+            <li class="page-item {% if currentPage == totalPages %}disabled{% endif %}">
+                <a class="page-link" href="{{ path('app_public_article', {'page': currentPage + 1}) }}">
+                    Suivant
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+{% endif %}
 {% endblock %}
